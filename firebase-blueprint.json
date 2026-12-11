@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Global company information, hero copy, metrics, contact details, and SEO settings editable from the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "heroKicker": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "heroHeadline": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "heroAccent": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "heroSubheadline": { "type": "string", "minLength": 10, "maxLength": 360 },
+        "aboutTitle": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "aboutSummary": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "mission": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "vision": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "yearsExperience": { "type": "number" },
+        "projectsDelivered": { "type": "number" },
+        "safetyCompliance": { "type": "string", "maxLength": 40 },
+        "rcNumber": { "type": "string", "maxLength": 60 },
+        "hqAddress": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "hqLat": { "type": "number" },
+        "hqLng": { "type": "number" },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "seoTitle": { "type": "string", "minLength": 10, "maxLength": 120 },
+        "seoDescription": { "type": "string", "minLength": 20, "maxLength": 220 },
+        "socialFacebook": { "type": "string", "maxLength": 300 },
+        "socialInstagram": { "type": "string", "maxLength": 300 },
+        "socialLinkedin": { "type": "string", "maxLength": 300 },
+        "socialX": { "type": "string", "maxLength": 300 },
+        "socialYoutube": { "type": "string", "maxLength": 300 },
+        "socialTiktok": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "companyName",
+        "tagline",
+        "heroKicker",
+        "heroHeadline",
+        "heroAccent",
+        "heroSubheadline",
+        "aboutTitle",
+        "aboutSummary",
+        "mission",
+        "vision",
+        "yearsExperience",
+        "projectsDelivered",
+        "safetyCompliance",
+        "rcNumber",
+        "hqAddress",
+        "hqLat",
+        "hqLng",
+        "phone",
+        "whatsappNumber",
+        "email",
+        "seoTitle",
+        "seoDescription",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Concluded or ongoing construction project with site geolocation for the interactive map.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "status": { "type": "string", "enum": ["concluded", "ongoing"] },
+        "sector": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "budgetLabel": { "type": "string", "maxLength": 60 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "timeline": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "scope": { "type": "string", "maxLength": 1600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "title",
+        "status",
+        "sector",
+        "location",
+        "lat",
+        "lng",
+        "progressPercent",
+        "budgetLabel",
+        "clientName",
+        "timeline",
+        "summary",
+        "scope",
+        "imageUrl",
+        "featured",
+        "createdAt",
+        "updatedAt",
+        "createdBy"
+      ]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Site progress updates, engineering articles, and company announcements.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "category": {
+          "type": "string",
+          "enum": ["Site Update", "Engineering", "Company News", "Milestone"]
+        },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "title",
+        "category",
+        "excerpt",
+        "content",
+        "authorName",
+        "publishedDate",
+        "imageUrl",
+        "featured",
+        "createdAt",
+        "updatedAt",
+        "createdBy"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial linked to completed construction work.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "roleOrCompany": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "projectTitle": { "type": "string", "maxLength": 140 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "clientName",
+        "roleOrCompany",
+        "projectTitle",
+        "quote",
+        "rating",
+        "createdAt",
+        "updatedAt",
+        "createdBy"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Client project inquiry captured before WhatsApp redirection; PII restricted to admins.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "projectType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "contacted", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "phone",
+        "projectType",
+        "location",
+        "budgetRange",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized website administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin", "editor"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "addedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["email", "displayName", "role", "createdAt", "addedBy"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "CEO, executive leadership, and engineering staff profile displayed in the Company Profile section.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tier": { "type": "string", "enum": ["ceo", "management", "staff"] },
+        "department": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "qualifications": { "type": "string", "maxLength": 140 },
+        "yearsExperience": { "type": "number" },
+        "email": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "bio": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "fullName",
+        "role",
+        "tier",
+        "department",
+        "qualifications",
+        "yearsExperience",
+        "email",
+        "phone",
+        "bio",
+        "imageUrl",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "createdBy"
+      ]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Singleton siteConfig/main document storing editable company profile and website settings."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Construction projects (concluded and ongoing) with site coordinates for map rendering."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Published updates, site progress reports, and engineering news."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Client testimonials displayed on the public website."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "CEO, directors, and technical staff profiles shown on Company Profile."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Contact form submissions with WhatsApp handoff; PII readable only by verified admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin access registry for dashboard permissions."
+    }
+  }
+}

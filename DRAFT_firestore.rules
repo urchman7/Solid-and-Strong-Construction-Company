@@ -1,0 +1,332 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'engr4uc@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStringRange(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+        'companyName', 'tagline', 'heroKicker', 'heroHeadline', 'heroAccent',
+        'heroSubheadline', 'aboutTitle', 'aboutSummary', 'mission', 'vision',
+        'yearsExperience', 'projectsDelivered', 'safetyCompliance', 'rcNumber',
+        'hqAddress', 'hqLat', 'hqLng', 'phone', 'whatsappNumber', 'email',
+        'seoTitle', 'seoDescription', 'updatedAt', 'updatedBy'
+      ])
+      && data.keys().hasOnly([
+        'companyName', 'tagline', 'heroKicker', 'heroHeadline', 'heroAccent',
+        'heroSubheadline', 'aboutTitle', 'aboutSummary', 'mission', 'vision',
+        'yearsExperience', 'projectsDelivered', 'safetyCompliance', 'rcNumber',
+        'hqAddress', 'hqLat', 'hqLng', 'phone', 'whatsappNumber', 'email',
+        'seoTitle', 'seoDescription', 'updatedAt', 'updatedBy'
+      ])
+      && isStringRange(data.companyName, 2, 140)
+      && isStringRange(data.tagline, 2, 180)
+      && isStringRange(data.heroKicker, 2, 80)
+      && isStringRange(data.heroHeadline, 4, 120)
+      && isStringRange(data.heroAccent, 2, 60)
+      && isStringRange(data.heroSubheadline, 10, 360)
+      && isStringRange(data.aboutTitle, 2, 80)
+      && isStringRange(data.aboutSummary, 10, 1200)
+      && isStringRange(data.mission, 10, 600)
+      && isStringRange(data.vision, 10, 600)
+      && data.yearsExperience is number && data.yearsExperience >= 0 && data.yearsExperience <= 200
+      && data.projectsDelivered is number && data.projectsDelivered >= 0 && data.projectsDelivered <= 100000
+      && isStringRange(data.safetyCompliance, 1, 40)
+      && isStringRange(data.rcNumber, 1, 60)
+      && isStringRange(data.hqAddress, 5, 240)
+      && data.hqLat is number && data.hqLat >= -90 && data.hqLat <= 90
+      && data.hqLng is number && data.hqLng >= -180 && data.hqLng <= 180
+      && isStringRange(data.phone, 5, 40)
+      && isStringRange(data.whatsappNumber, 5, 30)
+      && isStringRange(data.email, 5, 120)
+      && isStringRange(data.seoTitle, 10, 120)
+      && isStringRange(data.seoDescription, 20, 220)
+      && data.updatedAt is timestamp
+      && isStringRange(data.updatedBy, 1, 128)
+      && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+        'title', 'status', 'sector', 'location', 'lat', 'lng',
+        'progressPercent', 'budgetLabel', 'clientName', 'timeline',
+        'summary', 'scope', 'imageUrl', 'featured', 'createdAt',
+        'updatedAt', 'createdBy'
+      ])
+      && data.keys().hasOnly([
+        'title', 'status', 'sector', 'location', 'lat', 'lng',
+        'progressPercent', 'budgetLabel', 'clientName', 'timeline',
+        'summary', 'scope', 'imageUrl', 'featured', 'createdAt',
+        'updatedAt', 'createdBy'
+      ])
+      && isStringRange(data.title, 3, 140)
+      && (data.status == 'concluded' || data.status == 'ongoing')
+      && isStringRange(data.sector, 2, 80)
+      && isStringRange(data.location, 2, 160)
+      && data.lat is number && data.lat >= -90 && data.lat <= 90
+      && data.lng is number && data.lng >= -180 && data.lng <= 180
+      && data.progressPercent is number && data.progressPercent >= 0 && data.progressPercent <= 100
+      && isStringRange(data.budgetLabel, 1, 60)
+      && isStringRange(data.clientName, 1, 120)
+      && isStringRange(data.timeline, 1, 80)
+      && isStringRange(data.summary, 10, 600)
+      && isStringRange(data.scope, 0, 1600)
+      && isStringRange(data.imageUrl, 0, 500)
+      && data.featured is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp
+      && isStringRange(data.createdBy, 1, 128);
+    }
+
+    function isValidPost(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'excerpt', 'content', 'authorName',
+        'publishedDate', 'imageUrl', 'featured', 'createdAt',
+        'updatedAt', 'createdBy'
+      ])
+      && data.keys().hasOnly([
+        'title', 'category', 'excerpt', 'content', 'authorName',
+        'publishedDate', 'imageUrl', 'featured', 'createdAt',
+        'updatedAt', 'createdBy'
+      ])
+      && isStringRange(data.title, 3, 160)
+      && (
+        data.category == 'Site Update' ||
+        data.category == 'Engineering' ||
+        data.category == 'Company News' ||
+        data.category == 'Milestone'
+      )
+      && isStringRange(data.excerpt, 10, 400)
+      && isStringRange(data.content, 10, 4000)
+      && isStringRange(data.authorName, 2, 100)
+      && isStringRange(data.publishedDate, 4, 40)
+      && isStringRange(data.imageUrl, 0, 500)
+      && data.featured is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp
+      && isStringRange(data.createdBy, 1, 128);
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+        'clientName', 'roleOrCompany', 'projectTitle', 'quote',
+        'rating', 'createdAt', 'updatedAt', 'createdBy'
+      ])
+      && data.keys().hasOnly([
+        'clientName', 'roleOrCompany', 'projectTitle', 'quote',
+        'rating', 'createdAt', 'updatedAt', 'createdBy'
+      ])
+      && isStringRange(data.clientName, 2, 100)
+      && isStringRange(data.roleOrCompany, 2, 120)
+      && isStringRange(data.projectTitle, 0, 140)
+      && isStringRange(data.quote, 10, 600)
+      && data.rating is number && data.rating >= 1 && data.rating <= 5
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp
+      && isStringRange(data.createdBy, 1, 128);
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+        'fullName', 'email', 'phone', 'projectType', 'location',
+        'budgetRange', 'message', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'fullName', 'email', 'phone', 'projectType', 'location',
+        'budgetRange', 'message', 'status', 'createdAt', 'updatedAt'
+      ])
+      && isStringRange(data.fullName, 2, 120)
+      && isStringRange(data.email, 5, 140)
+      && isStringRange(data.phone, 5, 40)
+      && isStringRange(data.projectType, 2, 80)
+      && isStringRange(data.location, 2, 160)
+      && isStringRange(data.budgetRange, 1, 80)
+      && isStringRange(data.message, 5, 1500)
+      && (data.status == 'new' || data.status == 'contacted' || data.status == 'archived')
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt', 'addedBy'])
+      && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt', 'addedBy'])
+      && isStringRange(data.email, 5, 140)
+      && isStringRange(data.displayName, 2, 100)
+      && (data.role == 'admin' || data.role == 'editor')
+      && data.createdAt is timestamp
+      && isStringRange(data.addedBy, 1, 128);
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Public Company & Website Configuration (Admin write only)
+    match /siteConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && isValidSiteConfig(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && isValidSiteConfig(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'tagline', 'heroKicker', 'heroHeadline', 'heroAccent',
+          'heroSubheadline', 'aboutTitle', 'aboutSummary', 'mission', 'vision',
+          'yearsExperience', 'projectsDelivered', 'safetyCompliance', 'rcNumber',
+          'hqAddress', 'hqLat', 'hqLng', 'phone', 'whatsappNumber', 'email',
+          'seoTitle', 'seoDescription', 'updatedAt', 'updatedBy'
+        ]);
+      allow delete: if isAdmin() && isValidId(configId);
+    }
+
+    // 2. Projects Portfolio (Public read, Admin write)
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'status', 'sector', 'location', 'lat', 'lng',
+          'progressPercent', 'budgetLabel', 'clientName', 'timeline',
+          'summary', 'scope', 'imageUrl', 'featured', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // 3. News, Site Updates & Engineering Posts (Public read, Admin write)
+    match /posts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(postId)
+        && isValidPost(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(postId)
+        && isValidPost(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'excerpt', 'content', 'authorName',
+          'publishedDate', 'imageUrl', 'featured', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(postId);
+    }
+
+    // 4. Client Testimonials (Public read, Admin write)
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'roleOrCompany', 'projectTitle', 'quote',
+          'rating', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
+    // 5. Client Inquiries (Public validated create for WhatsApp lead capture; Admin-only read/update/delete for PII isolation)
+    match /inquiries/{inquiryId} {
+      allow get: if isAdmin() && isValidId(inquiryId);
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    // 6. Admin Registry (Admin-only read & write)
+    match /admins/{userId} {
+      allow get: if isAdmin() && isValidId(userId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(userId)
+        && isValidAdminUser(incoming())
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(userId)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().addedBy == existing().addedBy
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role']);
+      allow delete: if isAdmin() && isValidId(userId) && userId != request.auth.uid;
+    }
+
+    // 7. Startup Connection Validation Check (read-only)
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

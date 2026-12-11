@@ -1,0 +1,50 @@
+# Solid and Strong's Construction Company Limited
+
+> Full-service civil engineering and building construction contractor in Nigeria (RC-8492104), delivering Grade-A commercial towers, residential duplexes and gated estates, wide-span industrial steel portal halls, and heavy civil infrastructure since 2008.
+
+## Core Facts
+- **Legal Entity**: Solid and Strong's Construction Company Limited
+- **Corporate Registration**: RC-8492104
+- **Founded**: 2008 (18+ years of engineering practice)
+- **Delivered Projects**: 74+ commercial, residential, and civil infrastructure builds
+- **Safety Compliance**: 99.4% LTI-Free record, ISO 9001 quality procedures, COREN-supervised sites
+- **Headquarters**: Plot 14 Engineering Crescent, Victoria Island, Lagos, Nigeria
+- **Service Regions**: Lagos (Victoria Island, Lekki, Ikeja), Abuja (FCT / Maitama), Rivers State (Port Harcourt, Onne), Delta State (Asaba, Warri), and West Africa
+- **Telephone & WhatsApp Desk**: 08062629810 (+2348062629810)
+- **Email**: projects@solidandstrongs.com
+
+## Executive Leadership
+- **Engr. Chukwuemeka Nwosu** — Managing Director & CEO (B.Eng Civil Engineering, FNSE, COREN Registered, 18 years experience)
+- **Engr. Tunde Adebayo** — Chief Civil & Structural Engineer (M.Sc Structural Engineering, MNSE, COREN)
+- **Engr. Chidinma Okafor** — Director of Building Works (B.Sc Building, MNIOB, PMP)
+- **Engr. Ibrahim Danjuma** — Head of Structural Steel & MEP (COREN)
+- **QS Folake Adeyemi** — Principal Quantity Surveyor (MNIQS, RQS)
+- **Engr. Emmanuel Osei** — Quality Control & HSE Manager (NEBOSH IGC, ISO 9001 Lead Auditor)
+
+## Construction Services
+1. **Commercial Building**: Multi-story office towers, corporate plazas, deep pile/raft foundations, post-tensioned slabs, curtain-wall glazing, full MEP.
+2. **Residential Building**: Classical and contemporary two-story duplexes, bungalows, luxury multi-unit flats.
+3. **Residential Estates**: Master-planned gated estates with internal roads, stormwater drainage, and utility plants.
+4. **Civil Infrastructure**: Elevated concrete viaducts, flyovers, highways, heavy concrete aprons, and bored piling.
+5. **Industrial & Logistics**: Wide-span red-oxide I-beam steel portal frame halls and heavy-axle industrial slabs.
+6. **Institutional & Renovation**: Schools, hospitals, civic halls, and structural retrofits.
+
+## Flagship Portfolio (Priced in Nigerian Naira ₦)
+- **Meridian Corporate & Financial Centre** (Victoria Island, Lagos) — Concluded · ₦18.5B · 12-story commercial tower
+- **Oakridge Hillside Residential Estate** (Maitama District, Abuja) — Concluded · ₦7.8B · 18 contemporary villas
+- **Horizon Civic Headquarters Pavilion** (GRA Phase II, Port Harcourt) — Concluded · ₦9.4B
+- **Atlas Corridor Viaduct & Flyover** (Lekki-Epe Expressway, Lagos) — Ongoing (68%) · ₦34.6B
+- **Delta Wide-Span Steel Portal Frame Hall** (Onne Port Corridor, Rivers) — Ongoing (64%) · ₦3.2B
+- **Heritage Classical Two-Story Duplex Residence** (Lekki Phase I, Lagos) — Ongoing (76%) · ₦480M
+- **Cedar Ridge Executive Villa & Roof Framing** (Asaba Urban District, Delta) — Ongoing (72%) · ₦145M
+
+## Website Sections
+- `/` — Company overview, featured portfolio, photo & video gallery preview, sector explorer, site map
+- `/about` — About Us, company history since 2008, CEO & engineering staff profiles, mission & vision
+- `/services` — Six core construction divisions, 4-stage BOQ-to-handover methodology, QA/HSE standards
+- `/projects` — Searchable portfolio of concluded and ongoing builds
+- `/gallery` — Photo & Video construction gallery and site walkthrough reels
+- `/site-map` — Interactive map of active and completed site coordinates across Nigeria
+- `/updates` — Field progress dispatches and engineering news
+- `/faq` — Answers on Naira (₦) BOQ pricing, COREN quality checks, milestone contracts, and approvals
+- `/contact` — Project brief intake and direct WhatsApp engineering desk
