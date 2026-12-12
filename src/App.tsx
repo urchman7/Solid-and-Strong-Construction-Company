@@ -219,7 +219,7 @@ function AppShell() {
     <div
       ref={shellRef}
       onPointerMove={handlePointerMove}
-      className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative"
+      className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-x-clip"
     >
       <div aria-hidden="true" className="cursor-spotlight-overlay" />
 
@@ -252,7 +252,12 @@ function AppShell() {
           aria-label="Quick social media links"
           className="hidden min-[1380px]:flex fixed left-3 top-1/2 -translate-y-1/2 z-30 bg-[#08295E]/95 backdrop-blur-md p-1.5 rounded-2xl border border-white/15 shadow-[0_12px_30px_-6px_rgba(8,41,94,0.4)]"
         >
-          <SocialLinksBar siteConfig={siteConfig} variant="dark" orientation="vertical" />
+          <SocialLinksBar
+            siteConfig={siteConfig}
+            variant="dark"
+            orientation="vertical"
+            hideWhatsApp={activePage === 'home'}
+          />
         </aside>
       )}
 
@@ -384,14 +389,23 @@ function AppShell() {
                 Live site updates, drone reels, structural engineering briefings, and client handovers.
               </p>
             </div>
-            <SocialLinksBar siteConfig={siteConfig} variant="light" showLabels />
+            <SocialLinksBar
+              siteConfig={siteConfig}
+              variant="light"
+              showLabels
+              hideWhatsApp={activePage === 'home'}
+            />
           </div>
         </section>
       )}
 
-      <Footer siteConfig={siteConfig} onNavigate={navigateTo} />
+      <Footer
+        siteConfig={siteConfig}
+        onNavigate={navigateTo}
+        hideWhatsApp={activePage === 'home'}
+      />
 
-      {activePage !== 'admin' && (
+      {activePage !== 'admin' && activePage !== 'home' && (
         <FloatingWhatsAppButton
           whatsappNumber={siteConfig.whatsappNumber}
           companyName={siteConfig.companyName}

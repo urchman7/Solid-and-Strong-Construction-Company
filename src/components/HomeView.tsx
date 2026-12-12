@@ -170,140 +170,175 @@ export function HomeView({
 
   return (
     <div>
-      {/* Hero Section (Deep Navy + Senior Civil Engineer & Architectural Landmark with Ken Burns & Parallax) */}
+      {/* Hero Section (Deep Navy Architectural Backdrop + Framed Senior Engineer Portrait) */}
       <section
         onMouseMove={handleHeroPointerMove}
         onMouseLeave={handleHeroPointerLeave}
         className="relative bg-[#061E46] overflow-hidden dark-card-reactive"
       >
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div
-            style={{ x: heroParallaxX, y: heroParallaxY }}
-            className="w-full h-full will-change-transform"
-          >
-            <SafeImage
-              src={HERO_ENGINEER_BANNER_PATH}
-              alt="Principal civil engineer of Solid and Strong's Construction Company Limited standing before a completed twilight architectural landmark"
-              priority
-              className="w-full h-full object-cover object-[80%_20%] sm:object-[78%_22%] md:object-[80%_24%] lg:object-[82%_26%] opacity-95 hero-ken-burns"
-            />
-          </motion.div>
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#061E46]/95 via-[#061E46]/82 to-[#061E46]/30 md:from-[#061E46] md:via-[#08295E]/70 md:via-38% md:to-transparent"
-            aria-hidden="true"
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <SafeImage
+            src={COMMERCIAL_IMAGE_PATH}
+            alt=""
+            className="w-full h-full object-cover opacity-15 scale-105"
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#04142E] via-[#061E46]/95 to-[#08295E]/88" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 sm:pt-10 sm:pb-28 lg:pt-12 lg:pb-32">
-          <motion.div
-            initial={{ opacity: 0.9, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-            className="max-w-sm sm:max-w-[360px] md:max-w-[380px] lg:max-w-[430px] space-y-5"
-          >
-            <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#F5B400]">
-              {siteConfig.heroKicker}
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-white leading-[1.08] tracking-tight text-balance">
-              {siteConfig.heroHeadline}{' '}
-              <span className="text-[#F5B400]">{siteConfig.heroAccent}</span>
-            </h1>
-            <p className="text-sm sm:text-[15px] text-slate-100 leading-relaxed max-w-[340px] sm:max-w-[360px] lg:max-w-[400px]">
-              {siteConfig.heroSubheadline}
-            </p>
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('projects')}
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#0F172A] hover:text-[#F5B400] border border-transparent hover:border-[#F5B400] text-[#08295E] text-sm font-bold shadow-lg btn-reactive cursor-pointer whitespace-nowrap"
-              >
-                Explore Projects
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('map')}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#08295E]/85 hover:bg-[#0F172A] hover:text-[#F5B400] hover:border-[#F5B400] text-white text-sm font-semibold border border-white/25 btn-reactive cursor-pointer whitespace-nowrap"
-              >
-                <MapPin className="w-4 h-4 text-[#F5B400]" />
-                View All Site Locations
-              </button>
-            </div>
-            <p className="pt-2 text-xs text-slate-300 font-medium tracking-wide">
-              {siteConfig.rcNumber} <span className="mx-1.5 text-slate-400">·</span>{' '}
-              {siteConfig.yearsExperience}+ Years Civil Delivery{' '}
-              <span className="mx-1.5 text-slate-400">·</span> {siteConfig.safetyCompliance} Safety
-              Record
-            </p>
-          </motion.div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 lg:pt-10 pb-0">
+          <div className="grid grid-cols-12 gap-x-3 gap-y-4 sm:gap-x-5 md:gap-x-8 lg:gap-x-10 md:items-end">
+            {/* Hero Title: Top-left on both mobile and desktop */}
+            <motion.div
+              initial={{ opacity: 0.9, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
+              className="col-span-7 md:col-span-7 self-center md:self-end max-w-xl space-y-2 sm:space-y-4"
+            >
+              <p className="text-[11px] sm:text-sm font-semibold tracking-wide text-[#F5B400] leading-snug">
+                {siteConfig.heroKicker}
+              </p>
+              <h1 className="font-display text-[21px] sm:text-4xl lg:text-[50px] font-bold text-white leading-[1.08] tracking-tight text-balance">
+                {siteConfig.heroHeadline}{' '}
+                <span className="text-[#F5B400]">{siteConfig.heroAccent}</span>
+              </h1>
+            </motion.div>
+
+            {/* Senior Engineer Portrait: Upper-right on mobile, full right column anchored at sub-hero on md+ */}
+            <motion.div
+              initial={{ opacity: 0.9, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.06, ease: ARCHITECTURAL_EASE }}
+              style={{ x: heroParallaxX, y: heroParallaxY }}
+              className="col-span-5 md:col-span-5 md:row-span-2 flex justify-end self-center md:self-end will-change-transform relative z-30"
+            >
+              <div className="relative w-full max-w-[170px] sm:max-w-[230px] md:max-w-[330px] lg:max-w-[375px] aspect-[4/5] rounded-xl md:rounded-t-2xl md:rounded-b-none overflow-hidden shadow-[0_24px_50px_-14px_rgba(2,6,23,0.75)] ring-2 ring-white/25 bg-[#08295E] img-architectural-frame">
+                <SafeImage
+                  src={HERO_ENGINEER_BANNER_PATH}
+                  alt="Senior Civil Engineer of Solid and Strong's Construction Company Limited in NSE safety helmet and high-visibility vest"
+                  priority
+                  className="w-full h-full object-cover object-[50%_12%] hero-ken-burns"
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 h-16 sm:h-24 md:h-28 bg-gradient-to-t from-[#061E46]/90 via-[#061E46]/40 to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3.5 md:p-4 z-10 pointer-events-none">
+                  <p className="font-display text-[10px] sm:text-xs md:text-sm font-semibold text-white leading-tight">
+                    COREN &amp; NSE Engineering Governance
+                  </p>
+                  <p className="hidden sm:block text-[11px] md:text-xs text-[#F5B400] mt-0.5">
+                    Certified Structural Delivery Since 2008
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Subheadline, CTAs & Credentials: Full-width below top row on mobile, bottom-left on md+ */}
+            <motion.div
+              initial={{ opacity: 0.9, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.04, ease: ARCHITECTURAL_EASE }}
+              className="col-span-12 md:col-span-7 max-w-xl space-y-4 pb-6 md:pb-12"
+            >
+              <p className="text-sm sm:text-base lg:text-[17px] text-white/95 leading-relaxed max-w-lg drop-shadow-xs">
+                {siteConfig.heroSubheadline}
+              </p>
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('projects')}
+                  className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#0F172A] hover:text-[#F5B400] border border-transparent hover:border-[#F5B400] text-[#08295E] text-sm font-bold shadow-lg btn-reactive cursor-pointer whitespace-nowrap"
+                >
+                  Explore Projects
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('map')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#08295E]/90 hover:bg-[#0F172A] hover:text-[#F5B400] hover:border-[#F5B400] text-white text-sm font-semibold border border-white/25 btn-reactive cursor-pointer whitespace-nowrap"
+                >
+                  <MapPin className="w-4 h-4 text-[#F5B400]" />
+                  View All Site Locations
+                </button>
+              </div>
+              <p className="pt-1 text-xs text-slate-200 font-medium tracking-wide leading-relaxed">
+                {siteConfig.rcNumber} <span className="mx-1.5 text-slate-400">·</span>{' '}
+                {siteConfig.yearsExperience}+ Years Civil Delivery{' '}
+                <span className="mx-1.5 text-slate-400">·</span> {siteConfig.safetyCompliance} Safety
+                Record
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Floating Search & Quick Filter Bar (overlapping Hero bottom edge) */}
-      <motion.section
-        initial={{ opacity: 0.94, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-        className="relative z-20 max-w-4xl mx-auto px-4 -mt-14"
-      >
-        <div className="bg-white rounded-2xl shadow-[0_20px_50px_-12px_rgba(8,41,94,0.18)] p-3.5 sm:p-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 border-b border-slate-100 pb-3 mb-3">
-            {[
-              { id: 'all' as const, label: 'All Projects', icon: Layers },
-              { id: 'concluded' as const, label: 'Concluded', icon: CheckCircle2 },
-              { id: 'ongoing' as const, label: 'Ongoing', icon: Clock },
-              { id: 'map' as const, label: 'Site Map', icon: MapPin },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const active = heroTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    if (tab.id === 'map') {
-                      onNavigate('map');
-                    } else {
-                      setHeroTab(tab.id);
-                    }
-                  }}
-                  className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                    active
-                      ? 'text-[#0C3B82] bg-blue-50/80 border-b-2 border-[#0C3B82]'
-                      : 'text-slate-600 hover:text-[#F5B400] hover:bg-[#0F172A]'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 ${active ? 'text-[#0C3B82]' : 'text-current'}`} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <form onSubmit={handleHeroSearch} className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search by project name, city, or construction sector..."
-                aria-label="Search projects"
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 hover:border-slate-400 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0C3B82] focus:border-transparent"
-              />
+      {/* Sub-Hero Search & Quick Filter Band (Anchored directly at bottom of Hero & Portrait) */}
+      <div className="bg-[#DCE6F3] border-b border-slate-300/80 pt-5 md:pt-7 pb-10 sm:pb-12">
+        <motion.section
+          initial={{ opacity: 0.94, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: ARCHITECTURAL_EASE }}
+          className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+          <div className="bg-white rounded-2xl border border-[#08295E]/25 border-t-4 border-t-[#F5B400] shadow-[0_28px_60px_-10px_rgba(6,30,70,0.36)] ring-1 ring-white/70 p-4 sm:p-5">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 border-b border-slate-200 pb-3.5 mb-3.5">
+              {[
+                { id: 'all' as const, label: 'All Projects', icon: Layers },
+                { id: 'concluded' as const, label: 'Concluded', icon: CheckCircle2 },
+                { id: 'ongoing' as const, label: 'Ongoing', icon: Clock },
+                { id: 'map' as const, label: 'Site Map', icon: MapPin },
+              ].map((tab) => {
+                const Icon = tab.icon;
+                const active = heroTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      if (tab.id === 'map') {
+                        onNavigate('map');
+                      } else {
+                        setHeroTab(tab.id);
+                      }
+                    }}
+                    className={`flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                      active
+                        ? 'bg-[#08295E] text-[#F5B400] shadow-sm'
+                        : 'bg-slate-100/90 text-[#08295E] hover:text-[#F5B400] hover:bg-[#0F172A]'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#F5B400]' : 'text-current'}`} />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
-            <button
-              type="submit"
-              className="px-6 py-3 rounded-xl bg-[#0C3B82] hover:bg-[#0F172A] hover:text-[#F5B400] text-white text-sm font-bold btn-reactive whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Find Projects
-            </button>
-          </form>
-        </div>
-      </motion.section>
+
+            <form onSubmit={handleHeroSearch} className="flex flex-col sm:flex-row gap-3">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#08295E]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  placeholder="Search by project name, city, or sector..."
+                  aria-label="Search projects"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-300 hover:border-[#08295E] text-sm font-medium text-[#08295E] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0C3B82] focus:border-transparent"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#08295E] hover:bg-[#0F172A] hover:text-[#F5B400] text-white text-sm font-bold shadow-md btn-reactive whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Find Projects
+              </button>
+            </form>
+          </div>
+        </motion.section>
+      </div>
 
       {/* About Us Centered Section & 3-Column Feature Showcase */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-14">
         <RevealBlock className="max-w-2xl mx-auto text-center space-y-4">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#08295E]">
             {siteConfig.aboutTitle}
@@ -519,16 +554,12 @@ export function HomeView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
             {/* CEO Card */}
             <article className="group lg:col-span-6 bg-white rounded-2xl border border-slate-200 overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch card-reactive">
-              <RevealImageFrame className="sm:col-span-5 bg-[#061E46] min-h-[220px]">
+              <RevealImageFrame className="sm:col-span-5 bg-[#061E46] min-h-[240px]">
                 <SafeImage
                   src={ceo.imageUrl || HERO_ENGINEER_BANNER_PATH}
                   alt={`${ceo.fullName} — ${ceo.role}`}
                   fallbackTitle={ceo.fullName}
-                  className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
-                    (ceo.imageUrl || HERO_ENGINEER_BANNER_PATH).includes('hero_engineer_landmark')
-                      ? 'object-[78%_15%]'
-                      : 'object-top'
-                  }`}
+                  className="w-full h-full object-cover object-[50%_14%] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
               </RevealImageFrame>
               <div className="sm:col-span-7 p-6 flex flex-col justify-between space-y-4">
@@ -634,7 +665,7 @@ export function HomeView({
             </h2>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl w-full sm:w-auto self-start md:self-auto">
             {[
               { id: 'all' as const, label: 'All Works' },
               { id: 'concluded' as const, label: 'Concluded' },
@@ -644,7 +675,7 @@ export function HomeView({
                 key={tab.id}
                 type="button"
                 onClick={() => setShowcaseFilter(tab.id)}
-                className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                className={`flex-1 sm:flex-initial text-center px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   showcaseFilter === tab.id
                     ? 'bg-[#08295E] text-white'
                     : 'text-slate-600 hover:bg-[#0F172A] hover:text-[#F5B400]'
@@ -891,7 +922,7 @@ export function HomeView({
           onMouseMove={handleDarkSpotlightMove}
           className="relative rounded-3xl bg-[#08295E] overflow-hidden shadow-[0_24px_60px_-15px_rgba(8,41,94,0.35)] grid grid-cols-1 lg:grid-cols-12 items-stretch dark-card-reactive"
         >
-          <div className="relative z-10 lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center space-y-5">
+          <div className="relative z-10 lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
             <div className="flex items-center gap-4">
               <span className="w-12 h-12 rounded-full bg-[#F5B400]/20 border border-[#F5B400]/60 text-[#F5B400] flex items-center justify-center shrink-0">
                 <PhoneCall className="w-5 h-5" />
@@ -907,11 +938,11 @@ export function HomeView({
             <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-md">
               Share your architectural drawings, site coordinates, or tender scope and connect directly with our engineering desk on WhatsApp ({siteConfig.whatsappNumber}).
             </p>
-            <div className="pt-1 flex flex-wrap gap-3">
+            <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#0F172A] hover:text-[#F5B400] border border-transparent hover:border-[#F5B400] text-[#08295E] text-sm font-bold btn-reactive cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#F5B400] hover:bg-[#0F172A] hover:text-[#F5B400] border border-transparent hover:border-[#F5B400] text-[#08295E] text-sm font-bold btn-reactive cursor-pointer"
               >
                 Get in Touch via WhatsApp
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -919,7 +950,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#061E46]/80 hover:bg-[#0F172A] hover:text-[#F5B400] hover:border-[#F5B400] text-white text-sm font-semibold border border-white/20 btn-reactive cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#061E46]/80 hover:bg-[#0F172A] hover:text-[#F5B400] hover:border-[#F5B400] text-white text-sm font-semibold border border-white/20 btn-reactive cursor-pointer"
               >
                 <HardHat className="w-4 h-4 text-[#F5B400]" />
                 Our Standards
@@ -927,7 +958,7 @@ export function HomeView({
             </div>
           </div>
 
-          <RevealImageFrame className="lg:col-span-6 relative min-h-[260px] lg:min-h-full">
+          <RevealImageFrame className="lg:col-span-6 relative min-h-[220px] sm:min-h-[280px] lg:min-h-full">
             <SafeImage
               src={RESIDENTIAL_IMAGE_PATH}
               alt="Completed architectural estate by Solid and Strong's Construction"

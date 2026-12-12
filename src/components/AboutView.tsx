@@ -171,11 +171,7 @@ export function AboutView({
                     src={ceo.imageUrl || HERO_ENGINEER_BANNER_PATH}
                     alt={`${ceo.fullName} — ${ceo.role}`}
                     fallbackTitle={ceo.fullName}
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
-                      (ceo.imageUrl || HERO_ENGINEER_BANNER_PATH).includes('hero_engineer_landmark')
-                        ? 'object-[78%_15%]'
-                        : 'object-top'
-                    }`}
+                    className="w-full h-full object-cover object-[50%_14%] transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
                 </RevealImageFrame>
               <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center space-y-4">

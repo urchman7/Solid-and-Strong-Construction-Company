@@ -10,6 +10,9 @@ interface SafeImageProps {
 }
 
 function getAlignedObjectPosition(src: string): string {
+  if (src.includes('pexels-rk-photography-36453960')) {
+    return 'object-[50%_14%]';
+  }
   if (src.includes('1.17.00_AM2_15f43e74')) {
     return 'object-[50%_20%]';
   }

@@ -10,7 +10,7 @@ import type {
 
 export const HERO_IMAGE_PATH = '/assets/projects/commercial-complex-day.jpg';
 export const HERO_ENGINEER_BANNER_PATH =
-  '/src/assets/images/hero_engineer_landmark_1796997524488.jpg';
+  '/assets/aistudio/pexels-rk-photography-36453960_0f6ff0d5.jpg';
 export const COMMERCIAL_IMAGE_PATH = '/assets/projects/commercial-complex-night.jpg';
 export const RESIDENTIAL_IMAGE_PATH = '/assets/projects/villa-twilight-cantilever.jpg';
 export const INFRA_IMAGE_PATH = '/assets/projects/civil-culvert-wingwall.jpg';

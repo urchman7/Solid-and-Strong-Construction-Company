@@ -37,13 +37,13 @@ export function UpdatesView({ posts }: UpdatesViewProps) {
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl w-full md:w-auto">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-[#08295E] text-white'
                   : 'text-slate-600 hover:bg-[#0F172A] hover:text-[#F5B400]'

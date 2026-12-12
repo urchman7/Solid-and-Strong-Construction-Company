@@ -13,7 +13,9 @@ import {
 import { Building2, CheckCircle2, Clock, Crosshair, ExternalLink, MapPin } from 'lucide-react';
 import type { ProjectItem, SiteConfig } from '../types';
 
-const MAPS_API_KEY = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) || '';
+const BUILD_MAPS_API_KEY =
+  (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) || '';
+let cachedRuntimeMapsKey: string | null = BUILD_MAPS_API_KEY || null;
 
 interface MapSitePin {
   id: string;
@@ -223,6 +225,8 @@ export function SiteMapSection({
   focusedProject = null,
   onSelectProject,
 }: SiteMapSectionProps) {
+  const [mapsApiKey, setMapsApiKey] = useState<string>(cachedRuntimeMapsKey || '');
+  const [keyResolved, setKeyResolved] = useState<boolean>(cachedRuntimeMapsKey !== null);
   const [filter, setFilter] = useState<'all' | 'ongoing' | 'concluded'>('all');
   const [selectedId, setSelectedId] = useState<string | null>(
     focusedProject ? focusedProject.id : null
@@ -236,6 +240,34 @@ export function SiteMapSection({
       ? { lat: focusedProject.lat, lng: focusedProject.lng, zoom: 13 }
       : null
   );
+
+  useEffect(() => {
+    if (cachedRuntimeMapsKey !== null) {
+      setMapsApiKey(cachedRuntimeMapsKey);
+      setKeyResolved(true);
+      return;
+    }
+
+    let cancelled = false;
+    fetch('/api/public-config')
+      .then((res) => (res.ok ? res.json() : { googleMapsApiKey: '' }))
+      .then((data: { googleMapsApiKey?: string }) => {
+        if (cancelled) return;
+        const resolved = typeof data?.googleMapsApiKey === 'string' ? data.googleMapsApiKey : '';
+        cachedRuntimeMapsKey = resolved;
+        setMapsApiKey(resolved);
+        setKeyResolved(true);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        cachedRuntimeMapsKey = '';
+        setKeyResolved(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (focusedProject) {
@@ -300,7 +332,7 @@ export function SiteMapSection({
     <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
       {/* Toolbar */}
       <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl self-start">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl w-full sm:w-auto self-start">
           {[
             { id: 'all' as const, label: `All Sites (${projects.length + 1})` },
             {
@@ -316,7 +348,7 @@ export function SiteMapSection({
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`flex-1 sm:flex-initial text-center px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 filter === tab.id
                   ? 'bg-white text-[#08295E] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -355,7 +387,7 @@ export function SiteMapSection({
       <div className="grid grid-cols-1 lg:grid-cols-12">
         <div
           className={`lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 divide-y divide-slate-100 overflow-y-auto ${
-            compact ? 'max-h-[420px]' : 'max-h-[580px]'
+            compact ? 'max-h-[240px] lg:max-h-[420px]' : 'max-h-[260px] lg:max-h-[580px]'
           }`}
         >
           {allSites.map((site) => {
@@ -432,11 +464,21 @@ export function SiteMapSection({
 
         <div
           className={`lg:col-span-8 relative ${
-            compact ? 'h-[420px]' : 'h-[480px] lg:h-[580px]'
+            compact ? 'h-[340px] sm:h-[420px]' : 'h-[380px] sm:h-[460px] lg:h-[580px]'
           }`}
         >
-          {MAPS_API_KEY ? (
-            <APIProvider apiKey={MAPS_API_KEY} libraries={['marker']} language="en">
+          {!keyResolved ? (
+            <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 p-6 text-center space-y-2">
+              <MapPin className="w-8 h-8 text-[#0C3B82]" />
+              <p className="font-display font-bold text-[#08295E]">
+                Loading Interactive Site Map...
+              </p>
+              <p className="text-xs text-slate-600 max-w-sm">
+                Connecting live map tiles and construction site markers.
+              </p>
+            </div>
+          ) : mapsApiKey ? (
+            <APIProvider apiKey={mapsApiKey} libraries={['marker']} language="en" region="NG">
               <InteractiveMapCanvas
                 sites={allSites}
                 selectedId={selectedId}

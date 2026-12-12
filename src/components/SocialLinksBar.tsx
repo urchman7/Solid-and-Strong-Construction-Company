@@ -6,6 +6,7 @@ interface SocialLinksBarProps {
   variant?: 'dark' | 'light';
   orientation?: 'horizontal' | 'vertical';
   showLabels?: boolean;
+  hideWhatsApp?: boolean;
   className?: string;
 }
 
@@ -16,7 +17,10 @@ interface SocialItem {
   renderIcon: () => React.JSX.Element;
 }
 
-export function buildSocialLinks(siteConfig: SiteConfig): SocialItem[] {
+export function buildSocialLinks(
+  siteConfig: SiteConfig,
+  hideWhatsApp = false
+): SocialItem[] {
   const waDigits = formatWhatsAppDigits(siteConfig.whatsappNumber);
   const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(
     `Hello ${siteConfig.companyName}, I would like to connect regarding a construction project.`
@@ -104,7 +108,9 @@ export function buildSocialLinks(siteConfig: SiteConfig): SocialItem[] {
     },
   ];
 
-  return candidates.filter((item) => Boolean(item.href && item.href.trim()));
+  return candidates.filter(
+    (item) => Boolean(item.href && item.href.trim()) && (!hideWhatsApp || item.id !== 'whatsapp')
+  );
 }
 
 export function SocialLinksBar({
@@ -112,9 +118,10 @@ export function SocialLinksBar({
   variant = 'dark',
   orientation = 'horizontal',
   showLabels = false,
+  hideWhatsApp = false,
   className = '',
 }: SocialLinksBarProps) {
-  const links = buildSocialLinks(siteConfig);
+  const links = buildSocialLinks(siteConfig, hideWhatsApp);
 
   const itemStyles =
     variant === 'dark'

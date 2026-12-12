@@ -5,9 +5,10 @@ import { SocialLinksBar } from './SocialLinksBar';
 interface FooterProps {
   siteConfig: SiteConfig;
   onNavigate: (page: PageRoute) => void;
+  hideWhatsApp?: boolean;
 }
 
-export function Footer({ siteConfig, onNavigate }: FooterProps) {
+export function Footer({ siteConfig, onNavigate, hideWhatsApp = false }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -35,7 +36,7 @@ export function Footer({ siteConfig, onNavigate }: FooterProps) {
           </p>
           <div className="pt-2 space-y-2">
             <p className="text-xs font-semibold text-white">Follow Our Engineering Channels</p>
-            <SocialLinksBar siteConfig={siteConfig} variant="dark" />
+            <SocialLinksBar siteConfig={siteConfig} variant="dark" hideWhatsApp={hideWhatsApp} />
           </div>
         </div>
 
@@ -104,11 +105,11 @@ export function Footer({ siteConfig, onNavigate }: FooterProps) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
           <span>
             &copy; {year} {siteConfig.companyName}. All rights reserved.
           </span>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4">
             <span>Site map powered by Google Maps Platform</span>
             <span aria-hidden="true" className="text-slate-600">
               ·
