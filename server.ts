@@ -24,6 +24,11 @@ async function startServer() {
   });
 
   if (!isProd) {
+    // Allow browser caching of static photos/media across SPA navigations during dev
+    app.use('/assets', (_req: Request, res: Response, next) => {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      next();
+    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -33,9 +38,26 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     const indexPath = path.join(distDir, 'index.html');
-    app.use(express.static(distDir, { index: false }));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (normalized.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          } else if (/\/assets\/(projects|aistudio)\//.test(normalized)) {
+            res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+          } else if (normalized.includes('/assets/')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else {
+            res.setHeader('Cache-Control', 'public, max-age=3600');
+          }
+        },
+      })
+    );
     app.get('*', (_req: Request, res: Response) => {
       if (fs.existsSync(indexPath)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexPath);
       } else {
         res.status(404).send('Build output not found.');

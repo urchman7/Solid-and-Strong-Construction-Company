@@ -22,7 +22,7 @@ import {
 } from '../data/defaultData';
 import type { GalleryCategory, GalleryItem, PageRoute } from '../types';
 import { ARCHITECTURAL_EASE, RevealBlock, RevealImageFrame } from './MotionPrimitives';
-import { SafeImage } from './SafeImage';
+import { preloadImages, SafeImage } from './SafeImage';
 
 interface GallerySectionProps {
   items: GalleryItem[];
@@ -84,7 +84,8 @@ function SiteReelPlayer({ item }: { item: GalleryItem }) {
     setFrameIndex(0);
     setProgress(0);
     setPlaying(true);
-  }, [item.id]);
+    preloadImages(frames);
+  }, [item.id, frames]);
 
   useEffect(() => {
     if (!playing || frames.length <= 1) return;
@@ -105,29 +106,31 @@ function SiteReelPlayer({ item }: { item: GalleryItem }) {
     return () => window.clearInterval(timer);
   }, [playing, frames.length]);
 
-  const activeSrc = frames[frameIndex] ?? item.thumbnailUrl;
-
   return (
     <div className="relative w-full h-full bg-[#061E46] select-none overflow-hidden">
       <div className="w-full h-full relative overflow-hidden">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={`${item.id}-${frameIndex}-${activeSrc}`}
-            initial={{ opacity: 0, scale: 1.07 }}
-            animate={{ opacity: 1, scale: playing ? 1.02 : 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: ARCHITECTURAL_EASE }}
-            className="absolute inset-0 w-full h-full"
-          >
-            <SafeImage
-              src={activeSrc}
-              alt={`${item.title} — frame ${frameIndex + 1}`}
-              fallbackTitle={item.title}
-              priority
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
+        {frames.map((src, idx) => {
+          const isActive = idx === frameIndex;
+          return (
+            <div
+              key={`${item.id}-${src}`}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 w-full h-full transition-all duration-700 ease-out will-change-[opacity,transform] ${
+                isActive
+                  ? 'opacity-100 scale-100 z-[1]'
+                  : 'opacity-0 scale-[1.04] pointer-events-none z-0'
+              }`}
+            >
+              <SafeImage
+                src={src}
+                alt={`${item.title} — frame ${idx + 1}`}
+                fallbackTitle={item.title}
+                priority
+                className="w-full h-full object-cover"
+              />
+            </div>
+          );
+        })}
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35 pointer-events-none z-10"
           aria-hidden="true"
@@ -240,6 +243,19 @@ export function GalleryLightbox({
 
   useEffect(() => {
     if (!item) return;
+    const neighbors: GalleryItem[] = [item];
+    if (currentIndex !== -1 && items.length > 1) {
+      neighbors.push(items[(currentIndex + 1) % items.length]);
+      neighbors.push(items[(currentIndex - 1 + items.length) % items.length]);
+    }
+    preloadImages(
+      neighbors.flatMap((entry) => [
+        entry.thumbnailUrl,
+        entry.mediaType === 'photo' ? entry.mediaUrl : undefined,
+        ...(entry.storyFrames ?? []),
+      ])
+    );
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') handleStep(1);
@@ -247,7 +263,7 @@ export function GalleryLightbox({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [item, onClose, handleStep]);
+  }, [item, items, currentIndex, onClose, handleStep]);
 
   const embedUrl = item?.mediaType === 'video' ? getEmbedVideoUrl(item.mediaUrl) : null;
   const directVideo = Boolean(item && item.mediaType === 'video' && isDirectVideoFile(item.mediaUrl));
@@ -300,6 +316,7 @@ export function GalleryLightbox({
                     controls
                     autoPlay
                     playsInline
+                    preload="auto"
                     className="w-full h-full object-contain bg-black"
                   />
                 ) : (
@@ -497,6 +514,20 @@ export function GalleryShowcaseSection({
             >
               <article
                 onClick={() => setSelectedItem(item)}
+                onMouseEnter={() =>
+                  preloadImages([
+                    item.thumbnailUrl,
+                    item.mediaType === 'photo' ? item.mediaUrl : undefined,
+                    ...(item.storyFrames ?? []),
+                  ])
+                }
+                onFocus={() =>
+                  preloadImages([
+                    item.thumbnailUrl,
+                    item.mediaType === 'photo' ? item.mediaUrl : undefined,
+                    ...(item.storyFrames ?? []),
+                  ])
+                }
                 className="group bg-white rounded-2xl border border-slate-200 overflow-hidden card-reactive cursor-pointer flex flex-col h-full"
               >
                 <RevealImageFrame
@@ -702,6 +733,20 @@ export default function GalleryView({ items, onInquireCategory }: GallerySection
               >
                 <article
                   onClick={() => setSelectedItem(item)}
+                  onMouseEnter={() =>
+                    preloadImages([
+                      item.thumbnailUrl,
+                      item.mediaType === 'photo' ? item.mediaUrl : undefined,
+                      ...(item.storyFrames ?? []),
+                    ])
+                  }
+                  onFocus={() =>
+                    preloadImages([
+                      item.thumbnailUrl,
+                      item.mediaType === 'photo' ? item.mediaUrl : undefined,
+                      ...(item.storyFrames ?? []),
+                    ])
+                  }
                   className="group bg-white rounded-2xl border border-slate-200 overflow-hidden card-reactive cursor-pointer flex flex-col h-full"
                 >
                   <RevealImageFrame

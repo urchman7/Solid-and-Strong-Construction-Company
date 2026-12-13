@@ -6,6 +6,7 @@ import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { preloadImages } from './components/SafeImage';
 import { SocialLinksBar } from './components/SocialLinksBar';
 import {
   DEFAULT_GALLERY_ITEMS,
@@ -141,6 +142,38 @@ function AppShell() {
     window.addEventListener('gmp-quota-exceeded', handleQuota);
     return () => window.removeEventListener('gmp-quota-exceeded', handleQuota);
   }, []);
+
+  // Pre-warm key route bundles and media thumbnails after first paint for instant navigation & reel playback
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const warmAll = () => {
+      const urls = [
+        ...projects.map((p) => p.imageUrl),
+        ...galleryItems.flatMap((g) => [g.thumbnailUrl, ...(g.storyFrames ?? [])]),
+        ...teamMembers.map((m) => m.imageUrl),
+        ...posts.map((p) => p.imageUrl),
+      ];
+      preloadImages(urls);
+      void import('./components/ProjectsView');
+      void import('./components/GalleryView');
+      void import('./components/AboutView');
+      void import('./components/ServicesView');
+      void import('./components/UpdatesView');
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (win.requestIdleCallback) {
+      const idleId = win.requestIdleCallback(warmAll, { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(idleId);
+    }
+
+    const timer = window.setTimeout(warmAll, 350);
+    return () => window.clearTimeout(timer);
+  }, [projects, galleryItems, teamMembers, posts]);
 
   // Keep SEO title, OpenGraph tags, canonical URL, and Schema.org JSON-LD synchronized per route
   useEffect(() => {

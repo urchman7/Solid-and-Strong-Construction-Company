@@ -185,65 +185,53 @@ export function HomeView({
           <div className="absolute inset-0 bg-gradient-to-r from-[#04142E] via-[#061E46]/95 to-[#08295E]/88" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 lg:pt-10 pb-0">
-          <div className="grid grid-cols-12 gap-x-3 gap-y-4 sm:gap-x-5 md:gap-x-8 lg:gap-x-10 md:items-end">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2.5 sm:pt-3.5 lg:pt-4 pb-0">
+          <div className="grid grid-cols-12 sm:grid-cols-[minmax(0,1fr)_225px] md:grid-cols-[minmax(0,1fr)_270px] lg:grid-cols-[minmax(0,1fr)_320px] gap-x-3 gap-y-2.5 sm:gap-x-5 sm:gap-y-2.5 md:gap-x-6 lg:gap-x-7 sm:items-center">
             {/* Hero Title: Top-left on both mobile and desktop */}
             <motion.div
               initial={{ opacity: 0.9, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-              className="col-span-7 md:col-span-7 self-center md:self-end max-w-xl space-y-2 sm:space-y-4"
+              className="col-span-7 sm:col-span-1 sm:col-start-1 sm:row-start-1 self-center sm:self-end space-y-1.5 sm:space-y-2"
             >
-              <p className="text-[11px] sm:text-sm font-semibold tracking-wide text-[#F5B400] leading-snug">
+              <p className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-wide text-[#F5B400] leading-snug">
                 {siteConfig.heroKicker}
               </p>
-              <h1 className="font-display text-[21px] sm:text-4xl lg:text-[50px] font-bold text-white leading-[1.08] tracking-tight text-balance">
+              <h1 className="font-display text-[21px] sm:text-[28px] md:text-[36px] lg:text-[48px] font-bold text-white leading-[1.08] tracking-tight text-balance">
                 {siteConfig.heroHeadline}{' '}
                 <span className="text-[#F5B400]">{siteConfig.heroAccent}</span>
               </h1>
             </motion.div>
 
-            {/* Senior Engineer Portrait: Upper-right on mobile, full right column anchored at sub-hero on md+ */}
+            {/* Senior Engineer Portrait: Upper-right on mobile, clean native 4:5 portrait anchored at sub-hero on sm+ */}
             <motion.div
               initial={{ opacity: 0.9, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.06, ease: ARCHITECTURAL_EASE }}
               style={{ x: heroParallaxX, y: heroParallaxY }}
-              className="col-span-5 md:col-span-5 md:row-span-2 flex justify-end self-center md:self-end will-change-transform relative z-30"
+              className="col-span-5 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:row-span-2 flex justify-end self-start sm:self-end will-change-transform relative z-30"
             >
-              <div className="relative w-full max-w-[170px] sm:max-w-[230px] md:max-w-[330px] lg:max-w-[375px] aspect-[4/5] rounded-xl md:rounded-t-2xl md:rounded-b-none overflow-hidden shadow-[0_24px_50px_-14px_rgba(2,6,23,0.75)] ring-2 ring-white/25 bg-[#08295E] img-architectural-frame">
+              <div className="relative w-full aspect-[4/5] rounded-xl sm:rounded-t-2xl sm:rounded-b-none overflow-hidden shadow-[0_24px_50px_-14px_rgba(2,6,23,0.75)] ring-1 ring-white/25 bg-[#08295E] img-architectural-frame">
                 <SafeImage
                   src={HERO_ENGINEER_BANNER_PATH}
                   alt="Senior Civil Engineer of Solid and Strong's Construction Company Limited in NSE safety helmet and high-visibility vest"
                   priority
-                  className="w-full h-full object-cover object-[50%_12%] hero-ken-burns"
+                  className="w-full h-full object-cover object-center hero-ken-burns"
                 />
-                <div
-                  className="absolute inset-x-0 bottom-0 h-16 sm:h-24 md:h-28 bg-gradient-to-t from-[#061E46]/90 via-[#061E46]/40 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3.5 md:p-4 z-10 pointer-events-none">
-                  <p className="font-display text-[10px] sm:text-xs md:text-sm font-semibold text-white leading-tight">
-                    COREN &amp; NSE Engineering Governance
-                  </p>
-                  <p className="hidden sm:block text-[11px] md:text-xs text-[#F5B400] mt-0.5">
-                    Certified Structural Delivery Since 2008
-                  </p>
-                </div>
               </div>
             </motion.div>
 
-            {/* Subheadline, CTAs & Credentials: Full-width below top row on mobile, bottom-left on md+ */}
+            {/* Subheadline, CTAs & Credentials: Full-width below top row on phones, bottom-left on sm+ */}
             <motion.div
               initial={{ opacity: 0.9, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.04, ease: ARCHITECTURAL_EASE }}
-              className="col-span-12 md:col-span-7 max-w-xl space-y-4 pb-6 md:pb-12"
+              className="col-span-12 sm:col-span-1 sm:col-start-1 sm:row-start-2 sm:self-start space-y-3 sm:space-y-3.5 pb-3.5 sm:pb-5 md:pb-6"
             >
-              <p className="text-sm sm:text-base lg:text-[17px] text-white/95 leading-relaxed max-w-lg drop-shadow-xs">
+              <p className="text-sm sm:text-base lg:text-[17px] text-white/95 leading-relaxed drop-shadow-xs">
                 {siteConfig.heroSubheadline}
               </p>
-              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <div className="pt-0.5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => onNavigate('projects')}
@@ -261,7 +249,7 @@ export function HomeView({
                   View All Site Locations
                 </button>
               </div>
-              <p className="pt-1 text-xs text-slate-200 font-medium tracking-wide leading-relaxed">
+              <p className="pt-0.5 text-xs text-slate-200 font-medium tracking-wide leading-relaxed">
                 {siteConfig.rcNumber} <span className="mx-1.5 text-slate-400">·</span>{' '}
                 {siteConfig.yearsExperience}+ Years Civil Delivery{' '}
                 <span className="mx-1.5 text-slate-400">·</span> {siteConfig.safetyCompliance} Safety
@@ -273,7 +261,7 @@ export function HomeView({
       </section>
 
       {/* Sub-Hero Search & Quick Filter Band (Anchored directly at bottom of Hero & Portrait) */}
-      <div className="bg-[#DCE6F3] border-b border-slate-300/80 pt-5 md:pt-7 pb-10 sm:pb-12">
+      <div className="bg-[#DCE6F3] border-b border-slate-300/80 pt-1.5 sm:pt-2 pb-8 sm:pb-10">
         <motion.section
           initial={{ opacity: 0.94, y: 14 }}
           animate={{ opacity: 1, y: 0 }}

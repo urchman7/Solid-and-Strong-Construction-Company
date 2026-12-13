@@ -1,5 +1,49 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Building2 } from 'lucide-react';
+
+const loadedImageUrls = new Set<string>();
+const pendingPreloads = new Map<string, Promise<void>>();
+
+export function preloadImage(src?: string): Promise<void> {
+  if (typeof window === 'undefined' || !src) return Promise.resolve();
+  const cleanSrc = src.trim();
+  if (!cleanSrc || cleanSrc.startsWith('reel:')) return Promise.resolve();
+  if (loadedImageUrls.has(cleanSrc)) return Promise.resolve();
+
+  const existing = pendingPreloads.get(cleanSrc);
+  if (existing) return existing;
+
+  const promise = new Promise<void>((resolve) => {
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.decoding = 'async';
+    img.onload = () => {
+      loadedImageUrls.add(cleanSrc);
+      pendingPreloads.delete(cleanSrc);
+      resolve();
+    };
+    img.onerror = () => {
+      pendingPreloads.delete(cleanSrc);
+      resolve();
+    };
+    img.src = cleanSrc;
+    if (img.complete && img.naturalWidth > 0) {
+      loadedImageUrls.add(cleanSrc);
+      pendingPreloads.delete(cleanSrc);
+      resolve();
+    }
+  });
+
+  pendingPreloads.set(cleanSrc, promise);
+  return promise;
+}
+
+export function preloadImages(urls: (string | undefined)[]): void {
+  const unique = Array.from(new Set(urls.filter((u): u is string => Boolean(u && u.trim()))));
+  for (const url of unique) {
+    void preloadImage(url);
+  }
+}
 
 interface SafeImageProps {
   src: string;
@@ -7,6 +51,7 @@ interface SafeImageProps {
   className?: string;
   fallbackTitle?: string;
   priority?: boolean;
+  lazy?: boolean;
 }
 
 function getAlignedObjectPosition(src: string): string {
@@ -55,14 +100,24 @@ export function SafeImage({
   className = '',
   fallbackTitle,
   priority = false,
+  lazy = false,
 }: SafeImageProps) {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(priority);
+  const [loaded, setLoaded] = useState(() => Boolean(priority || loadedImageUrls.has(src)));
 
   useEffect(() => {
     setFailed(false);
-    setLoaded(priority);
+    setLoaded(Boolean(priority || loadedImageUrls.has(src)));
   }, [src, priority]);
+
+  useLayoutEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      loadedImageUrls.add(src);
+      setLoaded(true);
+    }
+  }, [src]);
 
   if (!src || failed) {
     return (
@@ -82,19 +137,22 @@ export function SafeImage({
   }
 
   const alignmentClass = getAlignedObjectPosition(src);
-  const revealClass = priority || loaded ? 'opacity-100' : 'opacity-0';
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
-      loading={priority ? 'eager' : 'lazy'}
+      loading={lazy && !priority ? 'lazy' : 'eager'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
-      onLoad={() => setLoaded(true)}
+      onLoad={() => {
+        loadedImageUrls.add(src);
+        setLoaded(true);
+      }}
       onError={() => setFailed(true)}
-      className={`transition-opacity duration-500 ease-out ${revealClass} ${className} ${alignmentClass}`.trim()}
+      className={`${loaded ? 'opacity-100' : 'opacity-95'} transition-opacity duration-150 ease-out ${className} ${alignmentClass}`.trim()}
     />
   );
 }

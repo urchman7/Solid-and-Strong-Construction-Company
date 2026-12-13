@@ -14,14 +14,14 @@ export function RevealBlock({
   children,
   className = '',
   delay = 0,
-  yOffset = 18,
+  yOffset = 10,
 }: RevealBlockProps) {
   return (
     <motion.div
-      initial={{ opacity: 0.01, y: yOffset }}
+      initial={{ opacity: 0.65, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.45, delay, ease: ARCHITECTURAL_EASE }}
+      viewport={{ once: true, amount: 0.02 }}
+      transition={{ duration: 0.28, delay: Math.min(delay, 0.12), ease: ARCHITECTURAL_EASE }}
       className={className}
     >
       {children}
@@ -42,10 +42,10 @@ export function RevealImageFrame({
 }: RevealImageFrameProps) {
   return (
     <motion.div
-      initial={{ opacity: 0.72, scale: 1.05 }}
+      initial={{ opacity: 0.92, scale: 1.02 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.65, delay, ease: ARCHITECTURAL_EASE }}
+      viewport={{ once: true, amount: 0.02 }}
+      transition={{ duration: 0.32, delay: Math.min(delay, 0.1), ease: ARCHITECTURAL_EASE }}
       className={`img-architectural-frame ${className}`.trim()}
     >
       {children}
