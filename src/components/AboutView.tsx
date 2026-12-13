@@ -226,24 +226,25 @@ export function AboutView({
                   className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-4 card-reactive"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-start gap-4">
                       {member.imageUrl ? (
-                        <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 shrink-0">
+                        <div className="w-16 h-20 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 ring-2 ring-[#08295E]/10 shadow-xs shrink-0">
                           <SafeImage
                             src={member.imageUrl}
-                            alt={member.fullName}
+                            alt={`${member.fullName} — ${member.role}`}
+                            priority
                             className="w-full h-full object-cover object-top"
                           />
                         </div>
                       ) : (
                         <div
-                          className="w-12 h-12 rounded-xl bg-[#08295E] text-[#F5B400] font-display font-bold text-sm flex items-center justify-center shrink-0"
+                          className="w-16 h-20 rounded-xl bg-[#08295E] text-[#F5B400] font-display font-bold text-sm flex items-center justify-center shrink-0"
                           aria-hidden="true"
                         >
                           {getInitials(member.fullName)}
                         </div>
                       )}
-                      <div className="min-w-0">
+                      <div className="min-w-0 pt-0.5">
                         <h3 className="font-display text-base font-bold text-[#08295E] leading-snug">
                           {member.fullName}
                         </h3>

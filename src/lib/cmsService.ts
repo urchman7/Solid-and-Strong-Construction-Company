@@ -218,17 +218,21 @@ export async function fetchPublicContent(): Promise<{
       if (!teamRes.value.empty) {
         const fetched = teamRes.value.docs.map((d) => {
           const data = d.data() as Omit<TeamMember, 'id'>;
+          const defaultMatch = DEFAULT_TEAM_MEMBERS.find((m) => m.id === d.id);
+          const resolvedImage = data.imageUrl?.trim() || defaultMatch?.imageUrl || '';
           if (d.id === 'team-chief-civil' && data.fullName === 'Engr. Tunde Adebayo') {
             return {
               id: d.id,
               ...data,
               fullName: 'Ogbodo Kingsley Chinonso',
               phone: '09070575179',
+              imageUrl: resolvedImage,
             };
           }
           return {
             id: d.id,
             ...data,
+            imageUrl: resolvedImage,
           };
         });
         const hasGeneralManager = fetched.some(

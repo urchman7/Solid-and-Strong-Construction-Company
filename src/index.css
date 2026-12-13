@@ -161,6 +161,24 @@
   }
 }
 
+@keyframes whatsappScrollBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1.07);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.45), 0 14px 32px -6px rgba(22, 163, 74, 0.55);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.95);
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.12), 0 8px 20px -6px rgba(15, 23, 42, 0.35);
+  }
+}
+
+.whatsapp-scroll-blink {
+  animation: whatsappScrollBlink 360ms ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -171,7 +189,8 @@
     display: none !important;
   }
   .hero-ken-burns,
-  .ambient-ken-burns {
+  .ambient-ken-burns,
+  .whatsapp-scroll-blink {
     animation: none !important;
     transform: none !important;
   }

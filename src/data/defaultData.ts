@@ -7,6 +7,19 @@ import type {
   TeamMember,
   TestimonialItem,
 } from '../types';
+import passportBuildingDirectorImg from '../assets/images/passport_building_director_1797138883234.jpg';
+import passportChiefCivilImg from '../assets/images/passport_chief_civil_1797138883210.jpg';
+import passportGeneralManagerImg from '../assets/images/passport_general_manager_1797138882473.jpg';
+import passportHseManagerImg from '../assets/images/passport_hse_manager_1797138884115.jpg';
+import passportPrincipalQsImg from '../assets/images/passport_principal_qs_1797138884317.jpg';
+import passportSteelMepImg from '../assets/images/passport_steel_mep_1797138883704.jpg';
+
+export const TEAM_PASSPORT_GENERAL_MANAGER = passportGeneralManagerImg;
+export const TEAM_PASSPORT_CHIEF_CIVIL = passportChiefCivilImg;
+export const TEAM_PASSPORT_BUILDING_DIRECTOR = passportBuildingDirectorImg;
+export const TEAM_PASSPORT_STEEL_MEP = passportSteelMepImg;
+export const TEAM_PASSPORT_PRINCIPAL_QS = passportPrincipalQsImg;
+export const TEAM_PASSPORT_HSE_MANAGER = passportHseManagerImg;
 
 export const HERO_IMAGE_PATH = '/assets/projects/commercial-complex-day.jpg';
 export const HERO_ENGINEER_BANNER_PATH =
@@ -110,7 +123,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     email: 'gm@solidandstrongs.com',
     phone: '08062629810',
     bio: 'Directs multi-site operations, resource mobilization, contractor coordination, and schedule compliance across all commercial, residential, and civil infrastructure divisions.',
-    imageUrl: '',
+    imageUrl: TEAM_PASSPORT_GENERAL_MANAGER,
     displayOrder: 2,
   },
   {
@@ -124,7 +137,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     email: 'civil@solidandstrongs.com',
     phone: '09070575179',
     bio: 'Directs geotechnical foundation design, prestressed concrete viaducts, structural steel portal framing, and independent cube-strength materials testing across active sites.',
-    imageUrl: '',
+    imageUrl: TEAM_PASSPORT_CHIEF_CIVIL,
     displayOrder: 3,
   },
   {
@@ -138,7 +151,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     email: 'buildings@solidandstrongs.com',
     phone: '08062629810',
     bio: 'Oversees residential estates, classical duplex developments, commercial office blocks, and multi-trade finishing schedules from substructure through client handover.',
-    imageUrl: '',
+    imageUrl: TEAM_PASSPORT_BUILDING_DIRECTOR,
     displayOrder: 4,
   },
   {
@@ -152,7 +165,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     email: 'industrial@solidandstrongs.com',
     phone: '08062629810',
     bio: 'Manages wide-span steel portal fabrication, crane rigging erection plans, industrial concrete floor slabs, and mechanical, electrical, and plumbing coordination.',
-    imageUrl: '',
+    imageUrl: TEAM_PASSPORT_STEEL_MEP,
     displayOrder: 5,
   },
   {
@@ -166,7 +179,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     email: 'tenders@solidandstrongs.com',
     phone: '08062629810',
     bio: 'Prepares transparent Bills of Quantities (BOQ), stage valuation schedules, procurement audits, and tender cost control for private and institutional clients.',
-    imageUrl: '',
+    imageUrl: TEAM_PASSPORT_PRINCIPAL_QS,
     displayOrder: 6,
   },
   {
@@ -180,7 +193,7 @@ export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [
     email: 'hse@solidandstrongs.com',
     phone: '08062629810',
     bio: 'Enforces daily site safety briefings, scaffold & crane load inspections, rebar mill-certificate traceability, and concrete slump verification across every active site.',
-    imageUrl: '',
+    imageUrl: TEAM_PASSPORT_HSE_MANAGER,
     displayOrder: 7,
   },
 ];

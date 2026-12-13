@@ -42,6 +42,12 @@ import {
   PORTFOLIO_VILLA_FOUNTAIN,
   RESIDENTIAL_IMAGE_PATH,
   SERVICES_INSPECTION_IMAGE_PATH,
+  TEAM_PASSPORT_BUILDING_DIRECTOR,
+  TEAM_PASSPORT_CHIEF_CIVIL,
+  TEAM_PASSPORT_GENERAL_MANAGER,
+  TEAM_PASSPORT_HSE_MANAGER,
+  TEAM_PASSPORT_PRINCIPAL_QS,
+  TEAM_PASSPORT_STEEL_MEP,
 } from '../data/defaultData';
 import {
   addAdminUser,
@@ -130,10 +136,16 @@ const IMAGE_PRESETS = [
 ];
 
 const TEAM_IMAGE_PRESETS = [
-  { label: 'Initials Monogram (No Photo)', url: '' },
   { label: 'CEO / Principal Engineer Portrait', url: HERO_ENGINEER_BANNER_PATH },
+  { label: 'General Manager Passport Portrait', url: TEAM_PASSPORT_GENERAL_MANAGER },
+  { label: 'Chief Civil Engineer Passport Portrait', url: TEAM_PASSPORT_CHIEF_CIVIL },
+  { label: 'Director of Building Works Passport Portrait', url: TEAM_PASSPORT_BUILDING_DIRECTOR },
+  { label: 'Head of Structural Steel & MEP Passport', url: TEAM_PASSPORT_STEEL_MEP },
+  { label: 'Principal Quantity Surveyor Passport', url: TEAM_PASSPORT_PRINCIPAL_QS },
+  { label: 'QC & HSE Manager Passport Portrait', url: TEAM_PASSPORT_HSE_MANAGER },
   { label: 'Site Superstructure & Concrete Inspection', url: MIXEDUSE_IMAGE_PATH },
   { label: 'Civil Culvert Abutment Supervision', url: INFRA_IMAGE_PATH },
+  { label: 'Initials Monogram (No Photo)', url: '' },
 ];
 
 export function AdminDashboard({

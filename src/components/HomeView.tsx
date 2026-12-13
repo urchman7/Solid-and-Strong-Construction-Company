@@ -592,18 +592,18 @@ export function HomeView({
                   onClick={() => onNavigate('about')}
                   className="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-3 card-reactive cursor-pointer"
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-3.5">
                     {member.imageUrl ? (
-                      <div className="w-10 h-10 rounded-lg overflow-hidden bg-slate-100 shrink-0">
+                      <div className="w-12 h-14 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 ring-1 ring-[#08295E]/10 shadow-xs shrink-0">
                         <SafeImage
                           src={member.imageUrl}
-                          alt={member.fullName}
+                          alt={`${member.fullName} — ${member.role}`}
                           className="w-full h-full object-cover object-top"
                         />
                       </div>
                     ) : (
                       <div
-                        className="w-10 h-10 rounded-lg bg-[#08295E] text-[#F5B400] font-display font-bold text-xs flex items-center justify-center shrink-0"
+                        className="w-12 h-14 rounded-lg bg-[#08295E] text-[#F5B400] font-display font-bold text-xs flex items-center justify-center shrink-0"
                         aria-hidden="true"
                       >
                         {getInitials(member.fullName)}
